@@ -1,0 +1,112 @@
+/* mores: a quiet, minimal look. Change these few variables to restyle everything. */
+:root {
+  --bg: #fbfaf7;
+  --ink: #1d1d1b;
+  --muted: #8a877f;
+  --line: #e6e3dc;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --width: 64rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #141413; --ink: #ecebe6; --muted: #8f8c84; --line: #2a2926; }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+.site-header,
+.entries,
+.site-footer {
+  max-width: var(--width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.site-header { padding-top: 5rem; padding-bottom: 3rem; }
+
+.site-title {
+  font-size: 2.25rem;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.site-tagline { color: var(--muted); margin: 0.25rem 0 2.5rem; font-style: italic; }
+
+.filters { display: flex; gap: 1.75rem; font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.filters a { text-decoration: none; color: var(--muted); padding-bottom: 0.25rem; border-bottom: 1px solid transparent; }
+.filters a:hover { color: var(--ink); }
+.filters a.active { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* The grid of entries */
+.entries {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 4rem 3rem;
+  padding-bottom: 6rem;
+}
+
+.entry { margin: 0; }
+
+.entry-kind {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+.entry-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--line);
+  margin-bottom: 1rem;
+}
+
+.entry-swatch { width: 100%; aspect-ratio: 4 / 5; margin-bottom: 1rem; }
+
+.entry-title { font-size: 1.15rem; font-weight: normal; margin: 0; line-height: 1.35; }
+.entry-by { color: var(--muted); margin: 0.15rem 0 0; font-size: 0.95rem; }
+.entry-note { margin: 0.75rem 0 0; font-size: 0.95rem; }
+
+.entry-quote {
+  margin: 0 0 1rem;
+  padding: 0;
+  font-size: 1.3rem;
+  line-height: 1.45;
+  font-style: italic;
+}
+
+.entry-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+.entry-link:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+.empty { color: var(--muted); font-style: italic; }
+
+.site-footer { padding-bottom: 4rem; color: var(--muted); font-size: 0.85rem; }
+.site-footer p { border-top: 1px solid var(--line); padding-top: 1.5rem; margin: 0; }
+.site-footer code { font-size: 0.85em; }

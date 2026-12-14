@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mores</title>
+  <meta name="description" content="A quiet collection of art, music and writing that inspires me.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="#">mores</a>
+    <p class="site-tagline">a way of doing things. things worth keeping.</p>
+    <nav class="filters" aria-label="Filter by kind">
+      <a href="#" data-filter="all">All</a>
+      <a href="#art" data-filter="art">Art</a>
+      <a href="#music" data-filter="music">Music</a>
+      <a href="#writing" data-filter="writing">Writing</a>
+    </nav>
+  </header>
+
+  <main id="entries" class="entries" aria-live="polite"></main>
+
+  <footer class="site-footer">
+    <p>Kept by hand. Add new things in <code>entries.js</code>.</p>
+  </footer>
+
+  <!-- entries.js holds the list of things. app.js turns that list into the page. -->
+  <script src="entries.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
